@@ -10,12 +10,24 @@ type CTASectionProps = {
   title?: string;
   description?: string;
   showBackgroundImage?: boolean;
+  primaryHref?: string;
+  primaryLabel?: string;
+  primaryTrust?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  secondaryTrust?: string;
 };
 
 export function CTASection({
   title = "Start preparing tonight",
   description = "Download the free checklist and work through your history, gaps, and references step by step.",
   showBackgroundImage = true,
+  primaryHref = PRIMARY_CTA.href,
+  primaryLabel = PRIMARY_CTA.label,
+  primaryTrust = TRUST_COPY.checklist,
+  secondaryHref = SECONDARY_CTA.href,
+  secondaryLabel = SECONDARY_CTA.label,
+  secondaryTrust = TRUST_COPY.service,
 }: CTASectionProps) {
   return (
     <section className="dark-section relative py-16 sm:py-24">
@@ -43,19 +55,19 @@ export function CTASection({
           {description}
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row sm:items-start sm:gap-8">
-          <CTAWithTrust trust={TRUST_COPY.checklist} trustAlign="center" trustVariant="onDark">
-            <Button href={PRIMARY_CTA.href} size="lg">
-              {PRIMARY_CTA.label}
+          <CTAWithTrust trust={primaryTrust} trustAlign="center" trustVariant="onDark">
+            <Button href={primaryHref} size="lg">
+              {primaryLabel}
             </Button>
           </CTAWithTrust>
-          <CTAWithTrust trust={TRUST_COPY.service} trustAlign="center" trustVariant="onDark">
+          <CTAWithTrust trust={secondaryTrust} trustAlign="center" trustVariant="onDark">
             <Button
-              href={SECONDARY_CTA.href}
+              href={secondaryHref}
               variant="secondary"
               size="lg"
               className="border-slate-600 bg-white/10 text-white hover:bg-white/15"
             >
-              {SECONDARY_CTA.label}
+              {secondaryLabel}
             </Button>
           </CTAWithTrust>
         </div>

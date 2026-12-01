@@ -13,8 +13,9 @@ export type NavLink = {
 };
 
 export const NAV_LINKS: NavLink[] = [
+  { label: "Services", href: "/services" },
+  { label: "Products", href: "/products" },
   { label: "Verification", href: "/verification" },
-  { label: "Approach", href: "/approach" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];

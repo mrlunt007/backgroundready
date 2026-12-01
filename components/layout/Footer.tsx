@@ -63,12 +63,13 @@ export function Footer() {
             <div>
               <p className="text-sm font-semibold text-white">Company</p>
               <ul className="mt-4 space-y-3">
-                {NAV_LINKS.filter(
-                  (l) =>
-                    l.label === "Verification" ||
-                    l.label === "Approach" ||
-                    l.label === "Contact",
-                ).map((link) => (
+                {[
+                  { label: "Verification", href: "/verification" },
+                  { label: "Approach", href: "/approach" },
+                  { label: "About", href: "/about" },
+                  { label: "Contact", href: "/contact" },
+                  { label: "Privacy", href: "/privacy" },
+                ].map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
@@ -78,14 +79,6 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
-                <li>
-                  <Link
-                    href="/privacy"
-                    className="text-sm text-slate-400 transition-colors hover:text-white"
-                  >
-                    Privacy
-                  </Link>
-                </li>
               </ul>
             </div>
           </div>
