@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ResendChecklistForm } from "@/components/marketing/ResendChecklistForm";
 import {
@@ -29,8 +29,15 @@ function isExcludedPath(pathname: string): boolean {
 
 export function ChecklistPopup() {
   const pathname = usePathname();
+  const titleId = useId();
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [enabled, setEnabled] = useState(false);
+
+  const close = useCallback(() => {
+    dismissChecklistPopup(7);
+    setOpen(false);
+  }, []);
 
   useEffect(() => {
     if (
@@ -71,32 +78,60 @@ export function ChecklistPopup() {
     };
   }, [pathname]);
 
-  if (!enabled || !open) return null;
+  // Hard-block the page while the modal is open.
+  useEffect(() => {
+    if (!open) return;
 
-  function close() {
-    dismissChecklistPopup(7);
-    setOpen(false);
-  }
+    const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+    const scrollbarGap =
+      window.innerWidth - document.documentElement.clientWidth;
+
+    document.body.style.overflow = "hidden";
+    if (scrollbarGap > 0) {
+      document.body.style.paddingRight = `${scrollbarGap}px`;
+    }
+
+    closeButtonRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, close]);
+
+  if (!enabled || !open) return null;
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-end justify-center p-3 sm:items-center sm:p-6"
+      className="fixed inset-0 z-[80] flex items-end justify-center p-3 sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="checklist-popup-title"
+      aria-labelledby={titleId}
     >
-      <button
-        type="button"
-        className="absolute inset-0 bg-navy-900/55 backdrop-blur-[2px]"
-        aria-label="Dismiss checklist offer"
-        onClick={close}
+      {/* Non-clickable blocker — visitor must explicitly exit */}
+      <div
+        className="absolute inset-0 bg-navy-950/75 backdrop-blur-[3px]"
+        aria-hidden
       />
-      <div className="relative w-full max-w-md rounded-3xl border border-white/40 bg-white/95 p-5 shadow-2xl shadow-slate-900/25 backdrop-blur-xl sm:p-6">
+
+      <div className="relative z-10 flex max-h-[min(92vh,40rem)] w-full max-w-md flex-col overflow-y-auto rounded-3xl border border-white/40 bg-white p-5 shadow-2xl shadow-slate-900/40 sm:p-6">
         <button
+          ref={closeButtonRef}
           type="button"
           onClick={close}
           className="absolute right-3 top-3 rounded-xl p-2.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-navy-900"
-          aria-label="Close"
+          aria-label="Close and continue to site"
         >
           <svg
             className="h-5 w-5"
@@ -118,7 +153,7 @@ export function ChecklistPopup() {
           Free checklist + tips
         </p>
         <h2
-          id="checklist-popup-title"
+          id={titleId}
           className="mt-2 font-serif text-2xl font-semibold text-navy-900"
         >
           Ready for Your Next Background Check?
@@ -133,11 +168,17 @@ export function ChecklistPopup() {
             compact
             source="popup"
             submitLabel="Get My Free Checklist"
-            onSuccess={() => {
-              dismissChecklistPopup(7);
-            }}
+            onSuccess={close}
           />
         </div>
+
+        <button
+          type="button"
+          onClick={close}
+          className="mt-4 w-full rounded-xl py-2.5 text-sm font-medium text-slate-500 transition-colors hover:bg-slate-50 hover:text-navy-900"
+        >
+          No thanks — continue to site
+        </button>
       </div>
     </div>
   );
