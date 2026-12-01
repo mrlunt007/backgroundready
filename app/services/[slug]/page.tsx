@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CTASection } from "@/components/marketing/CTASection";
+import { RelatedOffers } from "@/components/marketing/RelatedOffers";
 import { Button } from "@/components/ui/Button";
 import { CTAWithTrust } from "@/components/ui/CTAWithTrust";
 import { Badge } from "@/components/ui/Badge";
@@ -9,11 +10,15 @@ import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Prose } from "@/components/ui/Prose";
 import { Section } from "@/components/ui/Section";
+import { serviceToPreviewItem } from "@/lib/content/preview";
 import {
+  getAllServices,
   getAllServiceSlugs,
   getServiceBySlug,
   getServiceWithContent,
 } from "@/lib/content/services";
+import { PRIMARY_CTA } from "@/lib/constants";
+import { contactInquiryHref } from "@/lib/leads/inquiry";
 import { createMetadata } from "@/lib/seo/metadata";
 import { TRUST_COPY } from "@/lib/trust-copy";
 
@@ -44,6 +49,13 @@ export default async function ServicePage({ params }: PageProps) {
   const service = await getServiceWithContent(slug);
   if (!service) notFound();
 
+  const inquiryHref = contactInquiryHref({ service: service.slug });
+  const related = getAllServices()
+    .filter((item) => item.slug !== service.slug)
+    .slice(0, 3)
+    .map(serviceToPreviewItem);
+  const startingPrice = service.pricing[0];
+
   return (
     <>
       <div className="border-b border-slate-100 bg-gradient-to-b from-slate-50 to-white">
@@ -66,8 +78,25 @@ export default async function ServicePage({ params }: PageProps) {
             <p className="mt-4 text-lg leading-relaxed text-slate-600">
               {service.description}
             </p>
-            <CTAWithTrust trust={TRUST_COPY.service} className="mt-8">
-              <Button href={service.ctaUrl} size="lg">
+
+            {startingPrice ? (
+              <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-brand-100 bg-brand-50/50 px-4 py-3 lg:hidden">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-brand-700">
+                    Starting at
+                  </p>
+                  <p className="text-lg font-bold text-navy-900">
+                    {startingPrice.price}
+                  </p>
+                </div>
+                <Button href={inquiryHref} size="sm" className="ml-auto">
+                  {service.ctaLabel}
+                </Button>
+              </div>
+            ) : null}
+
+            <CTAWithTrust trust={TRUST_COPY.service} className="mt-8 hidden lg:block">
+              <Button href={inquiryHref} size="lg">
                 {service.ctaLabel}
               </Button>
             </CTAWithTrust>
@@ -78,7 +107,7 @@ export default async function ServicePage({ params }: PageProps) {
       <Section>
         <div className="mx-auto max-w-5xl">
           <div className="grid gap-10 lg:grid-cols-3">
-            <div className="lg:col-span-2 space-y-10">
+            <div className="space-y-10 lg:col-span-2">
               <Prose>{service.content}</Prose>
 
               {service.processSteps.length > 0 ? (
@@ -162,7 +191,7 @@ export default async function ServicePage({ params }: PageProps) {
               ) : null}
 
               <CTAWithTrust trust={TRUST_COPY.service}>
-                <Button href={service.ctaUrl} className="w-full">
+                <Button href={inquiryHref} className="w-full">
                   {service.ctaLabel}
                 </Button>
               </CTAWithTrust>
@@ -171,9 +200,23 @@ export default async function ServicePage({ params }: PageProps) {
         </div>
       </Section>
 
+      <RelatedOffers
+        title="Other ways we can help"
+        description="Explore related services if this option isn't quite the right fit."
+        items={related}
+        basePath="/services"
+        linkLabel="View service"
+      />
+
       <CTASection
         title="Want a lighter start?"
         description="Download the free checklist first, then book a service when you're ready for personalized help."
+        primaryHref={PRIMARY_CTA.href}
+        primaryLabel={PRIMARY_CTA.label}
+        primaryTrust={TRUST_COPY.checklist}
+        secondaryHref={inquiryHref}
+        secondaryLabel={service.ctaLabel}
+        secondaryTrust={TRUST_COPY.service}
       />
     </>
   );

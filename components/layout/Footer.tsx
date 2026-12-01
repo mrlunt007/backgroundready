@@ -5,7 +5,6 @@ import { Container } from "@/components/ui/Container";
 import { CTAWithTrust } from "@/components/ui/CTAWithTrust";
 import { FooterNewsletterForm } from "@/components/marketing/FooterNewsletterForm";
 import {
-  NAV_LINKS,
   PRIMARY_CTA,
   SITE_DESCRIPTION,
   SITE_NAME,

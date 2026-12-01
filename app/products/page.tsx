@@ -21,7 +21,7 @@ export default function ProductsIndexPage() {
       <PageHeader
         eyebrow="Products"
         title="Tools you can use before you apply"
-        description="Workbooks, templates, and kits designed for job seekers—available via Gumroad."
+        description="Workbooks, templates, and kits designed for job seekers—request delivery by email."
         align="split"
         image={{
           src: IMAGES.laptopWorking.src,

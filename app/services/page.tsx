@@ -9,8 +9,9 @@ import { PreviewCard } from "@/components/ui/PreviewCard";
 import { Section } from "@/components/ui/Section";
 import { getAllServices } from "@/lib/content/services";
 import { serviceToPreviewItem } from "@/lib/content/preview";
-import { SITE_NAME } from "@/lib/constants";
+import { PRIMARY_CTA, SITE_NAME } from "@/lib/constants";
 import { IMAGES } from "@/lib/images";
+import { contactInquiryHref } from "@/lib/leads/inquiry";
 import { TRUST_COPY } from "@/lib/trust-copy";
 
 export const metadata: Metadata = {
@@ -56,7 +57,7 @@ export default function ServicesIndexPage() {
         }}
       >
         <CTAWithTrust trust={TRUST_COPY.service}>
-          <Button href="/contact" size="lg">
+          <Button href={contactInquiryHref()} size="lg">
             Request a consultation
           </Button>
         </CTAWithTrust>
@@ -102,6 +103,12 @@ export default function ServicesIndexPage() {
       <CTASection
         title="Not sure where to start?"
         description="Download the free checklist first—then book a service when you're ready for personalized help."
+        primaryHref={PRIMARY_CTA.href}
+        primaryLabel={PRIMARY_CTA.label}
+        primaryTrust={TRUST_COPY.checklist}
+        secondaryHref={contactInquiryHref()}
+        secondaryLabel="Request a consultation"
+        secondaryTrust={TRUST_COPY.service}
       />
     </>
   );

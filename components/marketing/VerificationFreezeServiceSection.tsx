@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { ContactEmailLink } from "@/components/ui/ContactEmailLink";
 import { CTAWithTrust } from "@/components/ui/CTAWithTrust";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { contactInquiryHref } from "@/lib/leads/inquiry";
 import { TRUST_COPY } from "@/lib/trust-copy";
 
 const freezeIncludes = [
@@ -60,17 +60,23 @@ export function VerificationFreezeServiceSection() {
               </p>
             </div>
           </div>
-          <div className="mt-6">
-            <CTAWithTrust trust={TRUST_COPY.contact}>
-              <Button href="/services/employment-data-freeze" size="lg" className="w-full sm:w-auto">
-                View service details
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <CTAWithTrust trust={TRUST_COPY.service}>
+              <Button
+                href={contactInquiryHref({ service: "employment-data-freeze" })}
+                size="lg"
+                className="w-full sm:w-auto"
+              >
+                Request freeze help
               </Button>
             </CTAWithTrust>
+            <Link
+              href="/services/employment-data-freeze"
+              className="text-center text-sm font-semibold text-brand-700 hover:text-brand-800 sm:text-left"
+            >
+              View service details →
+            </Link>
           </div>
-          <p className="mt-4 text-sm text-slate-500">
-            Ready to book? Email <ContactEmailLink className="text-sm" /> and
-            tell us which bureau you want frozen.
-          </p>
         </Card>
       </div>
       <p className="mt-8 text-center text-sm text-slate-600">

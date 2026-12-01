@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ContactForm } from "@/components/marketing/ContactForm";
 import { ContactEmailLink } from "@/components/ui/ContactEmailLink";
 import { TrustMicroCopy } from "@/components/ui/TrustMicroCopy";
 import { Section } from "@/components/ui/Section";
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/constants";
+import { getAllProducts } from "@/lib/content/products";
+import { getAllServices } from "@/lib/content/services";
 import { IMAGES } from "@/lib/images";
+import {
+  productInquiryValue,
+  serviceInquiryValue,
+  type InquiryTopicOption,
+} from "@/lib/leads/inquiry";
 import { getOrganizationSchema } from "@/lib/seo/organization-schema";
 import { TRUST_COPY } from "@/lib/trust-copy";
 
@@ -21,7 +29,24 @@ const contactReasons = [
   "Help with your checklist download",
 ];
 
+function buildTopicOptions(): InquiryTopicOption[] {
+  const services = getAllServices().map((service) => ({
+    kind: "service" as const,
+    slug: service.slug,
+    label: service.title,
+    value: serviceInquiryValue(service.slug),
+  }));
+  const products = getAllProducts().map((product) => ({
+    kind: "product" as const,
+    slug: product.slug,
+    label: product.title,
+    value: productInquiryValue(product.slug),
+  }));
+  return [...services, ...products];
+}
+
 export default function ContactPage() {
+  const topicOptions = buildTopicOptions();
   const contactPageSchema = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
@@ -50,7 +75,15 @@ export default function ContactPage() {
       />
 
       <Section containerClassName="max-w-2xl">
-        <ContactForm />
+        <Suspense
+          fallback={
+            <div className="rounded-2xl border border-slate-200 bg-white p-8 text-sm text-slate-500">
+              Loading contact form…
+            </div>
+          }
+        >
+          <ContactForm topicOptions={topicOptions} />
+        </Suspense>
 
         <ul className="mt-10 space-y-3">
           {contactReasons.map((reason) => (

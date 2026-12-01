@@ -3,7 +3,7 @@
 export const TRUST_COPY = {
   checklist: "Free PDF delivered to your inbox.",
   checklistEmail: "Your info stays private. We never share your data.",
-  product: "Instant download · PDF format · Keep forever",
+  product: "Email to order · PDF format · Keep forever",
   service: "Confidential · No judgment · Cancel anytime",
   hero: "Free · No credit card · Unsubscribe anytime",
   contact: "We respond within two business days · Your message stays private",
