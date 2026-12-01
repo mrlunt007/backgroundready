@@ -1,4 +1,5 @@
-const POPUP_DISMISS_KEY = "br_checklist_popup_dismissed_until";
+/** v2 key forces the new blocking modal to show once after the popup redesign. */
+const POPUP_DISMISS_KEY = "br_checklist_popup_dismissed_until_v2";
 const CHECKLIST_DONE_KEY = "br_checklist_requested";
 
 export function markChecklistRequested(): void {
