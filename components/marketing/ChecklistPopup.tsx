@@ -61,7 +61,8 @@ export function ChecklistPopup() {
       if (window.scrollY / scrollable >= 0.5) trigger();
     };
 
-    const timer = window.setTimeout(trigger, 25_000);
+    // Show after ~8 seconds, or earlier if the visitor scrolls halfway.
+    const timer = window.setTimeout(trigger, 8_000);
     window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
@@ -114,7 +115,7 @@ export function ChecklistPopup() {
         </button>
 
         <p className="pr-10 text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">
-          Free checklist
+          Free checklist + tips
         </p>
         <h2
           id="checklist-popup-title"
@@ -123,8 +124,8 @@ export function ChecklistPopup() {
           Ready for Your Next Background Check?
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          Get our free checklist to review your employment history, spot
-          discrepancies, and prepare with confidence.
+          Enter your email for the free checklist. Optionally opt in for
+          occasional background check tips too.
         </p>
 
         <div className="mt-5">
