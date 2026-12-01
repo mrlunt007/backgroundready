@@ -9,7 +9,12 @@ import {
   isChecklistPopupDismissed,
 } from "@/lib/leads/storage";
 
-const EXCLUDED_PATHS = new Set(["/checklist", "/contact"]);
+const EXCLUDED_PATHS = new Set([
+  "/checklist",
+  "/contact",
+  "/thanks/checklist",
+  "/thanks/contact",
+]);
 
 function normalizePath(pathname: string): string {
   if (pathname.length > 1 && pathname.endsWith("/")) {

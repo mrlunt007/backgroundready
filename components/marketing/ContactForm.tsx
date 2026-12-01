@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useForm, ValidationError } from "@formspree/react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -14,7 +14,6 @@ import {
   parseInquiryValue,
   productInquiryValue,
   serviceInquiryValue,
-  type InquiryKind,
   type InquiryTopicOption,
 } from "@/lib/leads/inquiry";
 import { cn } from "@/lib/utils";
@@ -44,25 +43,6 @@ function SendIcon() {
   );
 }
 
-function CheckIcon() {
-  return (
-    <svg
-      className="h-6 w-6 text-brand-600"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={2}
-      aria-hidden
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-      />
-    </svg>
-  );
-}
-
 function readUtmFields(): Record<string, string> {
   if (typeof window === "undefined") return {};
   const params = new URLSearchParams(window.location.search);
@@ -80,58 +60,15 @@ function readUtmFields(): Record<string, string> {
   return fields;
 }
 
-function ContactSuccess({
-  inquiryKind,
-  inquirySlug,
-}: {
-  inquiryKind?: InquiryKind;
-  inquirySlug?: string;
-}) {
-  const tracked = useRef(false);
-
-  useEffect(() => {
-    if (tracked.current) return;
-    tracked.current = true;
-    trackEvent(AnalyticsEvents.contactSubmit, {
-      inquiry_kind: inquiryKind ?? "general",
-      inquiry_slug: inquirySlug ?? "general",
-    });
-  }, [inquiryKind, inquirySlug]);
-
-  return (
-    <Card className="border-brand-200/80 bg-gradient-to-br from-brand-50/80 to-white p-8 sm:p-10">
-      <div className="flex items-start gap-4" role="status">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-100">
-          <CheckIcon />
-        </div>
-        <div>
-          <p className="font-serif text-2xl text-navy-900">Thank you</p>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Your message is on its way. We typically respond within two business
-            days. If you requested a specific service, we&apos;ll follow up with
-            next steps for that option.
-          </p>
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            <Button href="/services" variant="outline" size="sm">
-              Browse services
-            </Button>
-            <Button href="/checklist" variant="ghost" size="sm">
-              Get the free checklist
-            </Button>
-          </div>
-        </div>
-      </div>
-    </Card>
-  );
-}
-
 export function ContactForm({ topicOptions = [] }: ContactFormProps) {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const [state, handleSubmit] = useForm(FORMSPREE_ID ?? "");
   const [topic, setTopic] = useState("general");
   const [message, setMessage] = useState("");
   const [utmFields, setUtmFields] = useState<Record<string, string>>({});
   const [initialized, setInitialized] = useState(false);
+  const [redirecting, setRedirecting] = useState(false);
 
   const options = useMemo(() => {
     const general: InquiryTopicOption = {
@@ -175,6 +112,20 @@ export function ContactForm({ topicOptions = [] }: ContactFormProps) {
     setInitialized(true);
   }, [initialized, options, searchParams]);
 
+  useEffect(() => {
+    if (!state.succeeded || redirecting) return;
+    setRedirecting(true);
+    trackEvent(AnalyticsEvents.contactSubmit, {
+      inquiry_kind: selected?.kind ?? "general",
+      inquiry_slug: selected?.slug ?? "general",
+    });
+    const params = new URLSearchParams();
+    if (selected?.kind) params.set("kind", selected.kind);
+    if (selected?.slug) params.set("slug", selected.slug);
+    const qs = params.toString();
+    router.push(qs ? `/thanks/contact?${qs}` : "/thanks/contact");
+  }, [state.succeeded, redirecting, router, selected?.kind, selected?.slug]);
+
   if (!FORMSPREE_ID) {
     return (
       <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
@@ -190,12 +141,14 @@ export function ContactForm({ topicOptions = [] }: ContactFormProps) {
     );
   }
 
-  if (state.succeeded) {
+  if (state.succeeded || redirecting) {
     return (
-      <ContactSuccess
-        inquiryKind={selected?.kind}
-        inquirySlug={selected?.slug}
-      />
+      <Card className="border-brand-200/80 bg-gradient-to-br from-brand-50/80 to-white p-8 sm:p-10">
+        <p className="font-serif text-xl text-navy-900">Thank you</p>
+        <p className="mt-2 text-sm text-slate-600">
+          Redirecting you to confirmation…
+        </p>
+      </Card>
     );
   }
 

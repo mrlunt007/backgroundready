@@ -27,4 +27,5 @@ export const AnalyticsEvents = {
   contactSubmit: "contact_submit",
   serviceCtaClick: "service_cta_click",
   productCtaClick: "product_cta_click",
+  thankYouView: "thank_you_view",
 } as const;

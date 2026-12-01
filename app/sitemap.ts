@@ -15,6 +15,7 @@ const staticRoutes = [
   "/products",
   "/services",
   "/privacy",
+  // /thanks/* pages are noindex confirmation routes — omit from sitemap
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

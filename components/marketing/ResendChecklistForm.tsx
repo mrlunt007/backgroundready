@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { TrustMicroCopy } from "@/components/ui/TrustMicroCopy";
@@ -26,6 +27,7 @@ export function ResendChecklistForm({
   submitLabel = "Get My Free Checklist",
   onSuccess,
 }: ResendChecklistFormProps) {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [newsletterOptIn, setNewsletterOptIn] = useState(false);
   const [company, setCompany] = useState("");
@@ -67,6 +69,18 @@ export function ResendChecklistForm({
         already_sent: Boolean(data.alreadySent),
         newsletter_confirm_sent: Boolean(data.newsletterConfirmSent),
       });
+      onSuccess?.();
+
+      // Full checklist page gets a dedicated thank-you URL; popup/blog stay inline.
+      if (source === "checklist_page") {
+        const params = new URLSearchParams();
+        if (data.alreadySent) params.set("already", "1");
+        if (data.newsletterConfirmSent) params.set("newsletter", "1");
+        const qs = params.toString();
+        router.push(qs ? `/thanks/checklist?${qs}` : "/thanks/checklist");
+        return;
+      }
+
       setStatus("success");
       setMessage(
         data.alreadySent
@@ -75,7 +89,6 @@ export function ResendChecklistForm({
             ? "We've sent your free Background Check Readiness Checklist to your inbox. Please also confirm the newsletter email if you opted in."
             : "We've sent your free Background Check Readiness Checklist to your inbox. Please check your email to download the PDF.",
       );
-      onSuccess?.();
     } catch {
       setStatus("error");
       setMessage("Network error. Please try again.");

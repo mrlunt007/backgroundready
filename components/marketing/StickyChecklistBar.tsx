@@ -9,7 +9,12 @@ import { hasChecklistRequested } from "@/lib/leads/storage";
 import { cn } from "@/lib/utils";
 
 const SCROLL_THRESHOLD = 600;
-const EXCLUDED_PATHS = new Set(["/checklist", "/contact"]);
+const EXCLUDED_PATHS = new Set([
+  "/checklist",
+  "/contact",
+  "/thanks/checklist",
+  "/thanks/contact",
+]);
 
 function normalizePath(pathname: string): string {
   if (pathname.length > 1 && pathname.endsWith("/")) {

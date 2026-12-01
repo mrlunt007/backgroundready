@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CTASection } from "@/components/marketing/CTASection";
 import { RelatedOffers } from "@/components/marketing/RelatedOffers";
-import { Button } from "@/components/ui/Button";
+import { ConversionCta } from "@/components/marketing/ConversionCta";
 import { CTAWithTrust } from "@/components/ui/CTAWithTrust";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
@@ -89,16 +89,27 @@ export default async function ServicePage({ params }: PageProps) {
                     {startingPrice.price}
                   </p>
                 </div>
-                <Button href={inquiryHref} size="sm" className="ml-auto">
+                <ConversionCta
+                  href={inquiryHref}
+                  size="sm"
+                  className="ml-auto"
+                  offerKind="service"
+                  offerSlug={service.slug}
+                >
                   {service.ctaLabel}
-                </Button>
+                </ConversionCta>
               </div>
             ) : null}
 
             <CTAWithTrust trust={TRUST_COPY.service} className="mt-8 hidden lg:block">
-              <Button href={inquiryHref} size="lg">
+              <ConversionCta
+                href={inquiryHref}
+                size="lg"
+                offerKind="service"
+                offerSlug={service.slug}
+              >
                 {service.ctaLabel}
-              </Button>
+              </ConversionCta>
             </CTAWithTrust>
           </div>
         </Container>
@@ -191,9 +202,14 @@ export default async function ServicePage({ params }: PageProps) {
               ) : null}
 
               <CTAWithTrust trust={TRUST_COPY.service}>
-                <Button href={inquiryHref} className="w-full">
+                <ConversionCta
+                  href={inquiryHref}
+                  className="w-full"
+                  offerKind="service"
+                  offerSlug={service.slug}
+                >
                   {service.ctaLabel}
-                </Button>
+                </ConversionCta>
               </CTAWithTrust>
             </div>
           </div>

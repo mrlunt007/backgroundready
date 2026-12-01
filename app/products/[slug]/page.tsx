@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CTASection } from "@/components/marketing/CTASection";
 import { RelatedOffers } from "@/components/marketing/RelatedOffers";
-import { Button } from "@/components/ui/Button";
+import { ConversionCta } from "@/components/marketing/ConversionCta";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { CTAWithTrust } from "@/components/ui/CTAWithTrust";
@@ -83,9 +83,15 @@ export default async function ProductPage({ params }: PageProps) {
             </p>
             <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-8">
               <CTAWithTrust trust={TRUST_COPY.product}>
-                <Button href={inquiryHref} size="lg" className="w-full sm:w-auto">
+                <ConversionCta
+                  href={inquiryHref}
+                  size="lg"
+                  className="w-full sm:w-auto"
+                  offerKind="product"
+                  offerSlug={product.slug}
+                >
                   Request this product
-                </Button>
+                </ConversionCta>
               </CTAWithTrust>
               <Link
                 href={PRIMARY_CTA.href}
@@ -119,9 +125,14 @@ export default async function ProductPage({ params }: PageProps) {
               ))}
             </ul>
             <CTAWithTrust trust={TRUST_COPY.product} className="mt-6">
-              <Button href={inquiryHref} className="w-full">
+              <ConversionCta
+                href={inquiryHref}
+                className="w-full"
+                offerKind="product"
+                offerSlug={product.slug}
+              >
                 Request this product
-              </Button>
+              </ConversionCta>
             </CTAWithTrust>
             <p className="mt-3 text-xs text-slate-500">
               Prefer email?{" "}
