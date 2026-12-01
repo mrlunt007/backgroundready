@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { AnalyticsEvents, trackEvent } from "@/lib/analytics";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -30,6 +31,7 @@ export function FooterNewsletterForm() {
         return;
       }
 
+      trackEvent(AnalyticsEvents.newsletterSubmit, { source: "footer" });
       setStatus("success");
       setMessage("Check your inbox to confirm your subscription.");
       setEmail("");

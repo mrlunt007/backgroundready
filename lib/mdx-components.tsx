@@ -1,6 +1,7 @@
 import { Children, isValidElement, type ReactNode } from "react";
 import type { MDXComponents } from "mdx/types";
 import { BlogInlineCTA } from "@/components/marketing/BlogInlineCTA";
+import { BlogServiceCTA } from "@/components/marketing/BlogServiceCTA";
 import { YouTubeEmbed } from "@/components/blog/YouTubeEmbed";
 import { slugifyHeading } from "@/lib/content/slugify";
 
@@ -43,6 +44,7 @@ function createHeadingComponent(level: 2 | 3) {
 
 export const mdxComponents: MDXComponents = {
   BlogInlineCTA,
+  BlogServiceCTA,
   YouTubeEmbed,
   h2: createHeadingComponent(2),
   h3: createHeadingComponent(3),

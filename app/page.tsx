@@ -7,6 +7,7 @@ import { HomeJsonLd } from "@/components/marketing/HomeJsonLd";
 import { HowItWorksSection } from "@/components/marketing/HowItWorksSection";
 import { PainPointSection } from "@/components/marketing/PainPointSection";
 import { PreviewGridSection } from "@/components/marketing/PreviewGridSection";
+import { TrustSignalsSection } from "@/components/marketing/TrustSignalsSection";
 import { VerificationPitchSection } from "@/components/marketing/VerificationPitchSection";
 import { getAllBlogPosts } from "@/lib/content/blog";
 import { getAllProducts } from "@/lib/content/products";
@@ -83,6 +84,7 @@ export default function HomePage() {
         detailPagesEnabled
       />
       <BoundariesSection />
+      <TrustSignalsSection />
       <FAQSection />
       <CTASection
         title="Ready to get verified?"

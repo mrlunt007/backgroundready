@@ -6,6 +6,7 @@ import { BlogEmailSignup } from "@/components/blog/BlogEmailSignup";
 import { ReadingProgressBar } from "@/components/blog/ReadingProgressBar";
 import { RelatedArticles } from "@/components/blog/RelatedArticles";
 import { TableOfContents } from "@/components/blog/TableOfContents";
+import { RelatedOffers } from "@/components/marketing/RelatedOffers";
 import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
 import { Prose } from "@/components/ui/Prose";
@@ -16,6 +17,7 @@ import {
   getBlogPostWithContent,
   getRelatedBlogPosts,
 } from "@/lib/content/blog";
+import { getRelatedServicesForBlogPost } from "@/lib/content/blog-offers";
 import { createMetadata } from "@/lib/seo/metadata";
 
 type PageProps = {
@@ -60,6 +62,10 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) notFound();
 
   const relatedPosts = getRelatedBlogPosts(slug);
+  const relatedServices = getRelatedServicesForBlogPost({
+    slug: post.slug,
+    tags: post.tags,
+  });
   const publishedLabel = formatDate(post.date);
   const updatedLabel = post.lastUpdated ? formatDate(post.lastUpdated) : null;
 
@@ -127,6 +133,15 @@ export default async function BlogPostPage({ params }: PageProps) {
           </article>
         </div>
       </Section>
+
+      <RelatedOffers
+        eyebrow="If you want help"
+        title="Related services"
+        description="Prefer personalized assistance instead of doing everything yourself? These options match this article."
+        items={relatedServices}
+        basePath="/services"
+        linkLabel="View service"
+      />
 
       <RelatedArticles posts={relatedPosts} />
       <BlogEmailSignup />

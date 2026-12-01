@@ -1,18 +1,20 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useForm, ValidationError } from "@formspree/react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
+import { AnalyticsEvents, trackEvent } from "@/lib/analytics";
 import { CONTACT_EMAIL } from "@/lib/constants";
 import {
   messageStubForInquiry,
   parseInquiryValue,
   productInquiryValue,
   serviceInquiryValue,
+  type InquiryKind,
   type InquiryTopicOption,
 } from "@/lib/leads/inquiry";
 import { cn } from "@/lib/utils";
@@ -78,6 +80,51 @@ function readUtmFields(): Record<string, string> {
   return fields;
 }
 
+function ContactSuccess({
+  inquiryKind,
+  inquirySlug,
+}: {
+  inquiryKind?: InquiryKind;
+  inquirySlug?: string;
+}) {
+  const tracked = useRef(false);
+
+  useEffect(() => {
+    if (tracked.current) return;
+    tracked.current = true;
+    trackEvent(AnalyticsEvents.contactSubmit, {
+      inquiry_kind: inquiryKind ?? "general",
+      inquiry_slug: inquirySlug ?? "general",
+    });
+  }, [inquiryKind, inquirySlug]);
+
+  return (
+    <Card className="border-brand-200/80 bg-gradient-to-br from-brand-50/80 to-white p-8 sm:p-10">
+      <div className="flex items-start gap-4" role="status">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-100">
+          <CheckIcon />
+        </div>
+        <div>
+          <p className="font-serif text-2xl text-navy-900">Thank you</p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            Your message is on its way. We typically respond within two business
+            days. If you requested a specific service, we&apos;ll follow up with
+            next steps for that option.
+          </p>
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <Button href="/services" variant="outline" size="sm">
+              Browse services
+            </Button>
+            <Button href="/checklist" variant="ghost" size="sm">
+              Get the free checklist
+            </Button>
+          </div>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
 export function ContactForm({ topicOptions = [] }: ContactFormProps) {
   const searchParams = useSearchParams();
   const [state, handleSubmit] = useForm(FORMSPREE_ID ?? "");
@@ -95,6 +142,8 @@ export function ContactForm({ topicOptions = [] }: ContactFormProps) {
     };
     return [general, ...topicOptions];
   }, [topicOptions]);
+
+  const selected = options.find((option) => option.value === topic);
 
   useEffect(() => {
     if (initialized) return;
@@ -143,32 +192,12 @@ export function ContactForm({ topicOptions = [] }: ContactFormProps) {
 
   if (state.succeeded) {
     return (
-      <Card className="border-brand-200/80 bg-gradient-to-br from-brand-50/80 to-white p-8 sm:p-10">
-        <div className="flex items-start gap-4" role="status">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-100">
-            <CheckIcon />
-          </div>
-          <div>
-            <p className="font-serif text-2xl text-navy-900">Thank you</p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Your message is on its way. We typically respond within two
-              business days.
-            </p>
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-              <Button href="/services" variant="outline" size="sm">
-                Browse services
-              </Button>
-              <Button href="/checklist" variant="ghost" size="sm">
-                Get the free checklist
-              </Button>
-            </div>
-          </div>
-        </div>
-      </Card>
+      <ContactSuccess
+        inquiryKind={selected?.kind}
+        inquirySlug={selected?.slug}
+      />
     );
   }
-
-  const selected = options.find((option) => option.value === topic);
 
   return (
     <Card className="overflow-hidden border-slate-200/80 p-0 shadow-md shadow-slate-900/[0.06]">

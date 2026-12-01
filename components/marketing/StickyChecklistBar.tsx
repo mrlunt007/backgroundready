@@ -1,17 +1,38 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { PRIMARY_CTA } from "@/lib/constants";
+import { hasChecklistRequested } from "@/lib/leads/storage";
 import { cn } from "@/lib/utils";
 
 const SCROLL_THRESHOLD = 600;
+const EXCLUDED_PATHS = new Set(["/checklist", "/contact"]);
+
+function normalizePath(pathname: string): string {
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    return pathname.slice(0, -1);
+  }
+  return pathname;
+}
 
 export function StickyChecklistBar() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
+    const path = normalizePath(pathname);
+    if (EXCLUDED_PATHS.has(path) || hasChecklistRequested()) {
+      setEnabled(false);
+      setVisible(false);
+      return;
+    }
+
+    setEnabled(true);
+
     const onScroll = () => {
       setVisible(window.scrollY > SCROLL_THRESHOLD);
     };
@@ -19,7 +40,9 @@ export function StickyChecklistBar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
+
+  if (!enabled) return null;
 
   return (
     <div

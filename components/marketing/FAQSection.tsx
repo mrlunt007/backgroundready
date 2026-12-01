@@ -1,7 +1,61 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { FAQ_ITEMS } from "@/lib/placeholders";
 import { cn } from "@/lib/utils";
+
+type FaqItem = {
+  question: string;
+  answer: ReactNode;
+};
+
+const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: "Is BackgroundReady legal advice?",
+    answer:
+      "No. We provide educational resources and preparation tools. For legal questions about your specific record, consult a qualified attorney or advisor in your jurisdiction.",
+  },
+  {
+    question: "When should I start preparing?",
+    answer:
+      "As early as possible—ideally while you're applying or as soon as you receive an offer contingent on screening. Having your timeline and references ready reduces delays.",
+  },
+  {
+    question: "Will this help if I have a criminal record?",
+    answer:
+      "Our content focuses on general readiness and transparency. Laws and employer policies vary widely; we encourage you to understand your rights and seek professional guidance when needed.",
+  },
+  {
+    question: "Are products and services available now?",
+    answer: (
+      <>
+        Yes. Visit the{" "}
+        <Link href="/products" className="font-semibold text-brand-700 hover:text-brand-800">
+          Products
+        </Link>{" "}
+        and{" "}
+        <Link href="/services" className="font-semibold text-brand-700 hover:text-brand-800">
+          Services
+        </Link>{" "}
+        pages, or{" "}
+        <Link href="/contact" className="font-semibold text-brand-700 hover:text-brand-800">
+          contact us
+        </Link>
+        . We respond within two business days. The free checklist is available
+        from the{" "}
+        <Link href="/checklist" className="font-semibold text-brand-700 hover:text-brand-800">
+          checklist page
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
+    question: "How is my email used for the checklist?",
+    answer:
+      "We use it to email your checklist PDF. Newsletter tips are optional and require a separate opt-in plus confirmation. You can unsubscribe anytime. We never share your data.",
+  },
+];
 
 export function FAQSection() {
   return (
@@ -47,9 +101,9 @@ export function FAQSection() {
                 </svg>
               </span>
             </summary>
-            <p className="mt-4 text-sm leading-relaxed text-slate-600">
+            <div className="mt-4 text-sm leading-relaxed text-slate-600">
               {item.answer}
-            </p>
+            </div>
           </details>
         ))}
       </div>

@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllBlogPosts } from "@/lib/content/blog";
+import { getAllProducts } from "@/lib/content/products";
+import { getAllServices } from "@/lib/content/services";
 import { SITE_URL } from "@/lib/constants";
 
 const staticRoutes = [
@@ -31,5 +33,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: post.featured ? 0.9 : 0.8,
   }));
 
-  return [...staticEntries, ...blogEntries];
+  const serviceEntries: MetadataRoute.Sitemap = getAllServices().map(
+    (service) => ({
+      url: `${SITE_URL}/services/${service.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: service.featured ? 0.85 : 0.75,
+    }),
+  );
+
+  const productEntries: MetadataRoute.Sitemap = getAllProducts().map(
+    (product) => ({
+      url: `${SITE_URL}/products/${product.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: product.featured ? 0.8 : 0.7,
+    }),
+  );
+
+  return [
+    ...staticEntries,
+    ...serviceEntries,
+    ...productEntries,
+    ...blogEntries,
+  ];
 }

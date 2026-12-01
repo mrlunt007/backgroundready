@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { TrustMicroCopy } from "@/components/ui/TrustMicroCopy";
+import { AnalyticsEvents, trackEvent } from "@/lib/analytics";
 import { markChecklistRequested } from "@/lib/leads/storage";
 import { TRUST_COPY } from "@/lib/trust-copy";
 import { cn } from "@/lib/utils";
@@ -61,6 +62,11 @@ export function ResendChecklistForm({
       }
 
       markChecklistRequested();
+      trackEvent(AnalyticsEvents.checklistSubmit, {
+        source,
+        already_sent: Boolean(data.alreadySent),
+        newsletter_confirm_sent: Boolean(data.newsletterConfirmSent),
+      });
       setStatus("success");
       setMessage(
         data.alreadySent
@@ -105,6 +111,14 @@ export function ResendChecklistForm({
         <p className="mt-3 text-xs leading-relaxed text-slate-500">
           If you don&apos;t see it, check your spam or promotions folder.
         </p>
+        <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
+          <Button href="/services" variant="outline" size="sm">
+            Browse services
+          </Button>
+          <Button href="/contact" variant="ghost" size="sm">
+            Contact us
+          </Button>
+        </div>
         <TrustMicroCopy className="mt-4">{TRUST_COPY.checklistEmail}</TrustMicroCopy>
       </div>
     );
