@@ -6,6 +6,7 @@ import { serviceToPreviewItem, type PreviewItem } from "@/lib/content/preview";
  * Does not alter article body content.
  */
 const RELATED_SERVICES_BY_SLUG: Record<string, string[]> = {
+  "what-is-the-work-number-twn": ["employment-data-freeze", "record-review"],
   "how-to-freeze-your-work-number-step-by-step": ["employment-data-freeze"],
   "how-to-explain-employment-gap-background-check": [
     "record-review",

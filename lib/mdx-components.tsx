@@ -73,4 +73,20 @@ export const mdxComponents: MDXComponents = {
       {...props}
     />
   ),
+  table: (props) => (
+    <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200">
+      <table className="w-full min-w-[28rem] border-collapse text-left text-sm" {...props} />
+    </div>
+  ),
+  thead: (props) => <thead className="bg-slate-50 text-navy-900" {...props} />,
+  tbody: (props) => <tbody className="divide-y divide-slate-100" {...props} />,
+  tr: (props) => <tr className="align-top" {...props} />,
+  th: (props) => (
+    <th
+      className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-600"
+      {...props}
+    />
+  ),
+  td: (props) => <td className="px-4 py-3 text-slate-600" {...props} />,
+  em: (props) => <em className="italic text-slate-600" {...props} />,
 };
