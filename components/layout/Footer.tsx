@@ -12,10 +12,13 @@ import {
 import { TRUST_COPY } from "@/lib/trust-copy";
 
 const resourceLinks = [
-  { label: "Free checklist", href: "/checklist" },
-  { label: "Blog", href: "/blog" },
-  { label: "Products", href: "/products" },
   { label: "Services", href: "/services" },
+  { label: "Employment verification", href: "/verification" },
+  { label: "Products", href: "/products" },
+  { label: "Free checklist", href: "/checklist" },
+  { label: "TWN freeze guide", href: "/blog/how-to-freeze-your-work-number-step-by-step" },
+  { label: "What TWN means", href: "/blog/what-is-the-work-number-twn" },
+  { label: "Resources", href: "/blog" },
 ];
 
 export function Footer() {
@@ -35,11 +38,16 @@ export function Footer() {
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
               {SITE_DESCRIPTION}
             </p>
-            <CTAWithTrust trust={TRUST_COPY.checklist} trustVariant="onDark" className="mt-4">
-              <Button href={PRIMARY_CTA.href} size="sm">
-                {PRIMARY_CTA.label}
+            <CTAWithTrust trust={TRUST_COPY.service} trustVariant="onDark" className="mt-4">
+              <Button href="/services" size="sm">
+                View services
               </Button>
             </CTAWithTrust>
+            <p className="mt-3">
+              <Button href={PRIMARY_CTA.href} variant="ghost" size="sm" className="px-0 text-slate-300 hover:bg-transparent hover:text-white">
+                {PRIMARY_CTA.label}
+              </Button>
+            </p>
           </div>
 
           <div className="grid gap-10 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-2">
@@ -63,7 +71,6 @@ export function Footer() {
               <p className="text-sm font-semibold text-white">Company</p>
               <ul className="mt-4 space-y-3">
                 {[
-                  { label: "Verification", href: "/verification" },
                   { label: "Approach", href: "/approach" },
                   { label: "About", href: "/about" },
                   { label: "Contact", href: "/contact" },

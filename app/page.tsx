@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AudienceSection } from "@/components/marketing/AudienceSection";
 import { BoundariesSection } from "@/components/marketing/BoundariesSection";
 import { CTASection } from "@/components/marketing/CTASection";
 import { FAQSection } from "@/components/marketing/FAQSection";
@@ -9,33 +10,32 @@ import { PainPointSection } from "@/components/marketing/PainPointSection";
 import { PreviewGridSection } from "@/components/marketing/PreviewGridSection";
 import { TrustSignalsSection } from "@/components/marketing/TrustSignalsSection";
 import { VerificationPitchSection } from "@/components/marketing/VerificationPitchSection";
-import { getAllBlogPosts } from "@/lib/content/blog";
+import { getHomepageGuidePosts } from "@/lib/content/blog";
 import { getAllProducts } from "@/lib/content/products";
 import {
   blogPostToPreviewItem,
-  pickFeatured,
   productToPreviewItem,
   serviceToPreviewItem,
 } from "@/lib/content/preview";
 import { getAllServices } from "@/lib/content/services";
-import { PRIMARY_CTA, SECONDARY_CTA } from "@/lib/constants";
+import { CONSULT_CTA, SERVICES_CTA } from "@/lib/constants";
 import { TRUST_COPY } from "@/lib/trust-copy";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = createMetadata({
-  title: "Employment Background Check Preparation",
-  seoTitle: "Pass Employment Verification Checks with Confidence",
+  title: "Employment Verification and Career Support",
+  seoTitle: "Employment Verification Help for Real Work History",
   description:
-    "Prepare for employment background checks with organized work history, gap explanations, and reference prep. Free checklist and guides for job seekers.",
+    "Prepare for employment background checks with organized work history, employment data privacy help, and honest career support. Services, products, and a free checklist.",
   seoDescription:
-    "Learn how employment verification works and get screening-ready. Organize your work history, explain gaps honestly, and align references before the check starts.",
+    "BackgroundReady helps professionals organize real work history, protect employment data, and prepare for employment verification and background checks.",
   path: "/",
 });
 
 export default function HomePage() {
   const services = getAllServices().map(serviceToPreviewItem);
   const products = getAllProducts().map(productToPreviewItem);
-  const featuredPosts = pickFeatured(getAllBlogPosts()).map(blogPostToPreviewItem);
+  const featuredPosts = getHomepageGuidePosts().map(blogPostToPreviewItem);
 
   return (
     <>
@@ -45,8 +45,8 @@ export default function HomePage() {
       <PreviewGridSection
         id="services"
         eyebrow="Paid services"
-        title="Personalized help when you need it"
-        description="Work with BackgroundReady on employment verification challenges—clear pricing, confidential support."
+        title="Start with the service that matches your situation"
+        description="Clear pricing for employment data privacy, background record reviews, and screening-focused interview practice."
         items={services}
         basePath="/services"
         viewAllHref="/services"
@@ -55,6 +55,9 @@ export default function HomePage() {
         variant="muted"
         detailPagesEnabled
       />
+      <PainPointSection />
+      <AudienceSection />
+      <HowItWorksSection />
       <PreviewGridSection
         id="products"
         eyebrow="Self-serve products"
@@ -67,13 +70,12 @@ export default function HomePage() {
         linkLabel="View product"
         detailPagesEnabled
       />
-      <HowItWorksSection />
-      <PainPointSection />
+      <TrustSignalsSection />
       <PreviewGridSection
         id="articles"
-        eyebrow="Blog & resources"
-        title="Featured articles"
-        description="Clear, actionable reads on background checks, gaps, references, and interviews."
+        eyebrow="Free resources"
+        title="TWN freeze and Work Number guides"
+        description="Start with the TWN freeze walkthrough, what TWN means, and how to get your TWN report before a background check."
         items={featuredPosts}
         basePath="/blog"
         viewAllHref="/blog"
@@ -84,17 +86,16 @@ export default function HomePage() {
         detailPagesEnabled
       />
       <BoundariesSection />
-      <TrustSignalsSection />
       <FAQSection />
       <CTASection
-        title="Ready to get verified?"
-        description="Reach out and we'll walk you through how our verification process works for your situation."
-        primaryHref={SECONDARY_CTA.href}
-        primaryLabel={SECONDARY_CTA.label}
-        primaryTrust={TRUST_COPY.contact}
-        secondaryHref={PRIMARY_CTA.href}
-        secondaryLabel={PRIMARY_CTA.label}
-        secondaryTrust={TRUST_COPY.checklist}
+        title="Ready to get organized for screening?"
+        description="Choose a service, request a consultation, or start with the free checklist. We help with real work history—not invented records."
+        primaryHref={SERVICES_CTA.href}
+        primaryLabel={SERVICES_CTA.label}
+        primaryTrust={TRUST_COPY.service}
+        secondaryHref={CONSULT_CTA.href}
+        secondaryLabel={CONSULT_CTA.label}
+        secondaryTrust={TRUST_COPY.contact}
       />
     </>
   );

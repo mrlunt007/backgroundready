@@ -17,6 +17,16 @@ const pricingTierSchema = z.object({
   features: z.array(z.string()).default([]),
 });
 
+const blogFaqSchema = z.object({
+  question: z.string(),
+  answer: z.string(),
+});
+
+const blogImageSchema = z.object({
+  src: z.string(),
+  alt: z.string(),
+});
+
 const blogPostFrontmatterInputSchema = z.object({
   title: z.string(),
   slug: z.string().optional(),
@@ -34,6 +44,10 @@ const blogPostFrontmatterInputSchema = z.object({
   seoTitle: z.string().optional(),
   seoDescription: z.string().optional(),
   canonicalUrl: z.string().url().optional(),
+  image: z.union([z.string(), blogImageSchema]).optional(),
+  imageAlt: z.string().optional(),
+  keyTakeaways: z.array(z.string()).default([]),
+  faqs: z.array(blogFaqSchema).default([]),
 });
 
 export const blogPostFrontmatterSchema = blogPostFrontmatterInputSchema.transform(
@@ -42,6 +56,11 @@ export const blogPostFrontmatterSchema = blogPostFrontmatterInputSchema.transfor
     if (!date) {
       throw new Error("Blog post requires a date or publishedAt field");
     }
+
+    const image =
+      typeof data.image === "string"
+        ? { src: data.image, alt: data.imageAlt ?? data.title }
+        : data.image;
 
     return {
       title: data.title,
@@ -58,6 +77,9 @@ export const blogPostFrontmatterSchema = blogPostFrontmatterInputSchema.transfor
       seoTitle: data.seoTitle,
       seoDescription: data.seoDescription,
       canonicalUrl: data.canonicalUrl,
+      image,
+      keyTakeaways: data.keyTakeaways,
+      faqs: data.faqs,
     };
   },
 );
@@ -85,10 +107,19 @@ export const serviceFrontmatterSchema = z.object({
   description: z.string(),
   ctaLabel: z.string().default("Get started"),
   ctaUrl: z.string().default("/contact"),
+  category: z.string().default("Services"),
   deliverables: z.array(z.string()).default([]),
   idealFor: z.array(z.string()).default([]),
   pricing: z.array(pricingTierSchema).default([]),
   processSteps: z.array(processStepSchema).default([]),
+  faqs: z
+    .array(
+      z.object({
+        question: z.string(),
+        answer: z.string(),
+      }),
+    )
+    .default([]),
   featured: z.boolean().default(false),
   sortOrder: z.number().default(0),
   draft: z.boolean().default(false),

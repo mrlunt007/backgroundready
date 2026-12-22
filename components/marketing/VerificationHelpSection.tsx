@@ -16,8 +16,8 @@ export function VerificationHelpSection() {
       <div className="mx-auto max-w-3xl">
         <SectionHeading
           eyebrow="Our process"
-          title="How we help you pass verification"
-          description="Verification delays usually come from mismatched records—not from employers discovering something dramatic. We fix the mismatches before they become problems."
+          title="How we help you prepare for verification"
+          description="Verification delays usually come from mismatched records, missing paperwork, or an unprepared reference. We help you organize the accurate history before screening starts."
           align="center"
           className="mx-auto"
         />
@@ -36,8 +36,8 @@ export function VerificationHelpSection() {
         </ol>
         <div className="mt-8 flex justify-center">
           <CTAWithTrust trust={TRUST_COPY.contact}>
-            <Button href="/contact" size="lg">
-              Get started
+            <Button href="/services/record-review" size="lg">
+              Review my work history
             </Button>
           </CTAWithTrust>
         </div>

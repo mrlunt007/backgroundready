@@ -13,15 +13,24 @@ const RELATED_SERVICES_BY_SLUG: Record<string, string[]> = {
     "mock-interview",
   ],
   "what-actually-shows-up-on-employment-background-check": ["record-review"],
+  "how-to-get-your-work-number-report": ["record-review", "employment-data-freeze"],
+  "how-to-dispute-a-background-check-error": ["record-review"],
+  "how-to-prepare-for-employment-verification": ["record-review", "mock-interview"],
 };
 
 const RELATED_SERVICES_BY_TAG: Record<string, string[]> = {
   freeze: ["employment-data-freeze"],
   "work number": ["employment-data-freeze"],
+  "the-work-number": ["employment-data-freeze"],
+  "twn-freeze": ["employment-data-freeze"],
   twn: ["employment-data-freeze"],
   gap: ["record-review", "mock-interview"],
+  "employment-gaps": ["record-review", "mock-interview"],
   interview: ["mock-interview"],
   verification: ["record-review"],
+  "employment-verification": ["record-review", "employment-data-freeze"],
+  "background-checks": ["record-review"],
+  "screening-process": ["record-review"],
 };
 
 export function getRelatedServicesForBlogPost(options: {

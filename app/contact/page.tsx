@@ -65,7 +65,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Get in touch"
-        description="Send a message and we'll respond within two business days."
+        description="Tell us which service or product you need. We'll respond within two business days. Please do not send Social Security numbers, account credentials, or tax documents."
         align="split"
         image={{
           src: IMAGES.handshakeOffer.src,

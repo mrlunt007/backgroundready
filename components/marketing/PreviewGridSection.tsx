@@ -59,10 +59,12 @@ export function PreviewGridSection({
                 title={item.title}
                 description={item.description}
                 readingTime={item.meta ?? ""}
-                tag={item.badge === "Featured" ? undefined : item.badge}
-                featured={item.badge === "Featured"}
+                tag={item.badge}
+                featured={false}
                 href={href}
                 linkLabel={detailPagesEnabled ? linkLabel : "Preview"}
+                date={item.date}
+                image={item.image}
               />
             );
           }

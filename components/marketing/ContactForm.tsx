@@ -160,8 +160,8 @@ export function ContactForm({ topicOptions = [] }: ContactFormProps) {
         </h2>
         <p className="mt-1 text-sm text-slate-600">
           {selected && selected.kind !== "general"
-            ? `Inquiring about ${selected.label}. Adjust the topic anytime.`
-            : "Fill out the form below and we'll get back to you soon."}
+            ? `Inquiring about ${selected.label}. Adjust the topic anytime. Do not include Social Security numbers, passwords, or tax documents.`
+            : "Fill out the form below and we'll get back to you soon. Do not include Social Security numbers, passwords, or tax documents."}
         </p>
       </div>
 

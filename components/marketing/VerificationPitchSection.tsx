@@ -2,53 +2,39 @@ import { Button } from "@/components/ui/Button";
 import { CTAWithTrust } from "@/components/ui/CTAWithTrust";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SERVICE_CATEGORIES } from "@/lib/content/service-categories";
 import { TRUST_COPY } from "@/lib/trust-copy";
-
-const helpPoints = [
-  {
-    title: "Employment verification support",
-    description:
-      "We help you navigate the verification process so employers receive consistent, confirmable information about your work history.",
-  },
-  {
-    title: "Contract & agency placements",
-    description:
-      "Staffing and contract roles often verify through the agency—not the client company. We know where checks go and how to prepare.",
-  },
-  {
-    title: "Gaps and timeline alignment",
-    description:
-      "If screening is stalling because of a gap, title mismatch, or unprepared reference, we help you get organized before the call.",
-  },
-];
 
 export function VerificationPitchSection() {
   return (
     <Section>
       <SectionHeading
         eyebrow="What we do"
-        title="We can help you get verified"
-        description="Our process is built for job seekers who have the skills but need help getting past employment verification—not for inventing a history you don't have."
+        title="Professional help for verification, privacy, and screening prep"
+        description="Choose the support that matches your situation. Every service is built around truthful records, authorized communication, and a process you can understand before you book."
         align="center"
         className="mx-auto"
       />
       <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {helpPoints.map((item) => (
+        {SERVICE_CATEGORIES.map((item) => (
           <article
-            key={item.title}
-            className="rounded-2xl border border-slate-200/90 bg-surface-off-white p-6"
+            key={item.id}
+            className="flex h-full flex-col rounded-2xl border border-slate-200/90 bg-surface-off-white p-6"
           >
             <h3 className="text-lg font-semibold text-navy-900">{item.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
               {item.description}
             </p>
+            <Button href={item.href} variant="outline" className="mt-6 self-start">
+              View service
+            </Button>
           </article>
         ))}
       </div>
       <div className="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row sm:gap-8">
-        <CTAWithTrust trust={TRUST_COPY.contact} trustAlign="center">
-          <Button href="/contact" size="lg">
-            Contact us
+        <CTAWithTrust trust={TRUST_COPY.service} trustAlign="center">
+          <Button href="/services" size="lg">
+            See all services
           </Button>
         </CTAWithTrust>
         <Button href="/verification" variant="outline" size="lg">

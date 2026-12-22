@@ -42,5 +42,13 @@ export const VIDEOS = {
   },
 } as const;
 
+/** Blog-only imagery. These files are not used on the rest of the site. */
+export const BLOG_IMAGES = {
+  guidesHub: {
+    src: "/images/blog/guides-hub.jpg",
+    alt: "Person reading notes beside a laptop and a stack of reference books",
+  },
+} as const;
+
 export type SiteImageKey = keyof typeof IMAGES;
 export type SiteVideoKey = keyof typeof VIDEOS;

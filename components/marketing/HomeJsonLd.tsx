@@ -20,6 +20,30 @@ export function HomeJsonLd() {
     mainEntity: [
       {
         "@type": "Question",
+        name: "What does TWN mean?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "TWN means The Work Number, Equifax's employment and income verification database.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What is a TWN freeze?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "A TWN freeze limits third-party access to Work Number employment data. It does not delete the file. The official freeze is requested through Equifax.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How do I get my TWN report?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "You can request your free Employment Data Report from The Work Number's official employee portal and review the employers, dates, and other details on file.",
+        },
+      },
+      {
+        "@type": "Question",
         name: "How do employment background checks verify work history?",
         acceptedAnswer: {
           "@type": "Answer",
@@ -40,6 +64,14 @@ export function HomeJsonLd() {
         acceptedAnswer: {
           "@type": "Answer",
           text: "Yes. We provide guides, templates, and coaching to help you explain gaps honestly and keep your timeline consistent across applications and verification forms.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Does BackgroundReady verify employment or provide references?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "No. BackgroundReady helps customers prepare and organize real work history. We do not act as a substitute employer or provide references for roles a customer did not hold.",
         },
       },
     ],

@@ -67,11 +67,10 @@ export default async function ServicePage({ params }: PageProps) {
             >
               ← Back to services
             </Link>
-            {service.featured ? (
-              <Badge variant="brand" className="mt-6">
-                Most requested
-              </Badge>
-            ) : null}
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              <Badge variant="brand">{service.category}</Badge>
+              {service.featured ? <Badge>Most requested</Badge> : null}
+            </div>
             <h1 className="mt-4 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
               {service.title}
             </h1>
@@ -120,6 +119,26 @@ export default async function ServicePage({ params }: PageProps) {
           <div className="grid gap-10 lg:grid-cols-3">
             <div className="space-y-10 lg:col-span-2">
               <Prose>{service.content}</Prose>
+
+              {service.faqs.length > 0 ? (
+                <div>
+                  <h2 className="text-xl font-bold text-navy-900">
+                    Frequently asked questions
+                  </h2>
+                  <div className="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200/80 bg-white">
+                    {service.faqs.map((faq) => (
+                      <details key={faq.question} className="group px-5 py-4">
+                        <summary className="cursor-pointer list-none text-sm font-semibold text-navy-900 [&::-webkit-details-marker]:hidden">
+                          {faq.question}
+                        </summary>
+                        <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                          {faq.answer}
+                        </p>
+                      </details>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
 
               {service.processSteps.length > 0 ? (
                 <div>

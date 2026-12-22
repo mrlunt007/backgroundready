@@ -51,7 +51,7 @@ export function VerificationExplainerSection() {
           consistently across every form and reference call.
         </p>
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
-          <Button href="/blog/what-employers-verify" variant="outline">
+          <Button href="/blog/what-actually-shows-up-on-employment-background-check" variant="outline">
             Read: what employers verify
           </Button>
           <Link

@@ -39,14 +39,16 @@ export default function AboutPage() {
             have to match across every form you&apos;ve filled out.
           </p>
           <p>
-            We create practical resources—articles, templates, and services—that
-            help you organize your story, explain gaps honestly, and show up to
-            interviews prepared instead of anxious.
+            We offer practical resources and paid services—articles, templates,
+            employment data privacy help, record reviews, and interview
+            preparation—that help you organize your story, explain gaps honestly,
+            and show up prepared instead of anxious.
           </p>
           <p>
-            Our approach is educational and empowering. We don&apos;t promise to
-            fix your record; we help you present it clearly and consistently so
-            employers can move your hire forward.
+            We work only with real employment history. We don&apos;t promise to
+            change your record or invent verification; we help you present
+            accurate information clearly and consistently so employers can move
+            your hire forward.
           </p>
           </div>
         </div>

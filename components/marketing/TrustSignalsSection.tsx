@@ -29,7 +29,7 @@ export function TrustSignalsSection() {
   return (
     <Section id="trust">
       <SectionHeading
-        eyebrow="Why people reach out"
+        eyebrow="Why choose BackgroundReady"
         title="Built for trust, not pressure"
         description="Straightforward expectations for anyone considering BackgroundReady services or resources."
         align="center"

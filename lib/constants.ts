@@ -2,10 +2,10 @@ export const SITE_NAME = "BackgroundReady";
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://backgroundready.com";
 export const SITE_DESCRIPTION =
-  "Pass employment verification with confidence—organize real work history, explain gaps honestly, and align references before screening starts.";
+  "Career support and employment verification help for real work history—organize records, protect employment data, and prepare for background checks.";
 
 export const SITE_TAGLINE =
-  "Background check readiness for job seekers";
+  "Employment verification and career support for professionals";
 
 export type NavLink = {
   label: string;
@@ -14,9 +14,9 @@ export type NavLink = {
 
 export const NAV_LINKS: NavLink[] = [
   { label: "Services", href: "/services" },
-  { label: "Products", href: "/products" },
   { label: "Verification", href: "/verification" },
-  { label: "Blog", href: "/blog" },
+  { label: "Products", href: "/products" },
+  { label: "Resources", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -27,6 +27,16 @@ export const PRIMARY_CTA = {
 
 export const SECONDARY_CTA = {
   label: "Contact us",
+  href: "/contact",
+};
+
+export const SERVICES_CTA = {
+  label: "View services",
+  href: "/services",
+};
+
+export const CONSULT_CTA = {
+  label: "Request a consultation",
   href: "/contact",
 };
 

@@ -14,8 +14,8 @@ export function RelatedArticles({ posts }: RelatedArticlesProps) {
     <Section variant="muted">
       <SectionHeading
         eyebrow="Keep reading"
-        title="Related articles"
-        description="More guides that cover similar ground."
+        title="Related guides"
+        description="Continue with articles that cover similar ground."
       />
       <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {posts.map((post) => (
@@ -27,6 +27,8 @@ export function RelatedArticles({ posts }: RelatedArticlesProps) {
             tag={post.tags[0] ?? post.category}
             featured={post.featured}
             href={`/blog/${post.slug}`}
+            date={post.lastUpdated ?? post.date}
+            image={post.image}
           />
         ))}
       </div>

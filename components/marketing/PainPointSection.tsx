@@ -4,7 +4,7 @@ import { CTAWithTrust } from "@/components/ui/CTAWithTrust";
 import { ContentImage } from "@/components/ui/ContentImage";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { PRIMARY_CTA } from "@/lib/constants";
+import { SERVICES_CTA } from "@/lib/constants";
 import { IMAGES } from "@/lib/images";
 import { TRUST_COPY } from "@/lib/trust-copy";
 
@@ -46,14 +46,14 @@ export function PainPointSection() {
             ))}
           </ul>
           <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-8">
-            <CTAWithTrust trust={TRUST_COPY.checklist}>
-              <Button href={PRIMARY_CTA.href}>{PRIMARY_CTA.label}</Button>
+            <CTAWithTrust trust={TRUST_COPY.service}>
+              <Button href={SERVICES_CTA.href}>{SERVICES_CTA.label}</Button>
             </CTAWithTrust>
             <Link
-              href="/blog"
+              href="/checklist"
               className="self-center text-sm font-semibold text-[var(--brand-primary)] hover:text-[var(--brand-primary-hover)] sm:self-auto sm:pt-2"
             >
-              Read free guides →
+              Or start with the free checklist →
             </Link>
           </div>
         </div>

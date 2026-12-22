@@ -11,6 +11,54 @@ type FaqItem = {
 
 const FAQ_ITEMS: FaqItem[] = [
   {
+    question: "What does TWN mean?",
+    answer: (
+      <>
+        TWN means The Work Number, Equifax&apos;s employment and income
+        verification database. Read{" "}
+        <Link
+          href="/blog/what-is-the-work-number-twn"
+          className="font-semibold text-brand-700 hover:text-brand-800"
+        >
+          what TWN means
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
+    question: "What is a TWN freeze?",
+    answer: (
+      <>
+        A TWN freeze limits third-party access to your Work Number data. It does
+        not delete the file. Follow the{" "}
+        <Link
+          href="/blog/how-to-freeze-your-work-number-step-by-step"
+          className="font-semibold text-brand-700 hover:text-brand-800"
+        >
+          TWN freeze guide
+        </Link>{" "}
+        for the official steps.
+      </>
+    ),
+  },
+  {
+    question: "How do I get my TWN report?",
+    answer: (
+      <>
+        Request your free Employment Data Report from The Work Number&apos;s
+        official employee portal. The steps are in{" "}
+        <Link
+          href="/blog/how-to-get-your-work-number-report"
+          className="font-semibold text-brand-700 hover:text-brand-800"
+        >
+          how to get your TWN report
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
     question: "Is BackgroundReady legal advice?",
     answer:
       "No. We provide educational resources and preparation tools. For legal questions about your specific record, consult a qualified attorney or advisor in your jurisdiction.",
@@ -24,6 +72,11 @@ const FAQ_ITEMS: FaqItem[] = [
     question: "Will this help if I have a criminal record?",
     answer:
       "Our content focuses on general readiness and transparency. Laws and employer policies vary widely; we encourage you to understand your rights and seek professional guidance when needed.",
+  },
+  {
+    question: "Do you verify employment or provide references?",
+    answer:
+      "We help you prepare and organize your real work history. We do not act as a substitute employer, invent verification, or provide references for roles you did not hold.",
   },
   {
     question: "Are products and services available now?",

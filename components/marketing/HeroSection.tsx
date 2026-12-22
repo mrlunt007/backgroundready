@@ -3,14 +3,14 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ContentImage } from "@/components/ui/ContentImage";
 import { CTAWithTrust } from "@/components/ui/CTAWithTrust";
-import { SITE_NAME } from "@/lib/constants";
+import { CONSULT_CTA, SERVICES_CTA, SITE_NAME } from "@/lib/constants";
 import { IMAGES } from "@/lib/images";
 import { TRUST_COPY } from "@/lib/trust-copy";
 
 const trustPoints = [
-  "Employment verification support for real work history",
-  "Expertise in contract, agency, and gap scenarios",
-  "Get verified before screening stalls your offer",
+  "Help with real employment history and verification questions",
+  "Employment data freeze assistance, record reviews, and interview prep",
+  "Transparent prices and a clear process before you book",
 ];
 
 export function HeroSection() {
@@ -24,17 +24,19 @@ export function HeroSection() {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="text-center lg:text-left">
             <p className="inline-flex items-center rounded-full border border-[var(--brand-border)] bg-[var(--brand-subtle)] px-4 py-1.5 text-sm font-medium text-[var(--brand-primary-dark)]">
-              Get verified. Get hired.
+              Career support and employment verification help
             </p>
             <h1 className="mt-6 text-4xl font-semibold tracking-tight text-navy-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
-              We can help you{" "}
+              Prepare your{" "}
               <span className="text-[var(--brand-primary-dark)]">
-                pass employment verification
-              </span>
+                real work history
+              </span>{" "}
+              for screening
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-xl lg:mx-0 mx-auto">
-              {SITE_NAME} helps job seekers get past background checks and employment
-              verification—so you can move from offer to start date without delays.
+              {SITE_NAME} helps job seekers, contractors, and career changers
+              organize employment records, protect employment data, and get ready
+              for background checks—without inventing a history you do not have.
             </p>
 
             <ul className="mt-8 space-y-3 text-left lg:mx-0 mx-auto max-w-md lg:max-w-none">
@@ -56,21 +58,21 @@ export function HeroSection() {
 
             <div className="mt-10 flex flex-col items-stretch gap-5 sm:flex-row sm:items-start sm:gap-8 lg:justify-start">
               <CTAWithTrust
-                trust={TRUST_COPY.contact}
-                trustAlign="center"
-                className="sm:text-left lg:[&_p]:text-left [&_p]:text-center"
-              >
-                <Button href="/contact" size="lg" className="w-full sm:w-auto">
-                  Contact us
-                </Button>
-              </CTAWithTrust>
-              <CTAWithTrust
                 trust={TRUST_COPY.service}
                 trustAlign="center"
                 className="sm:text-left lg:[&_p]:text-left [&_p]:text-center"
               >
-                <Button href="/services" variant="outline" size="lg" className="w-full sm:w-auto">
-                  View services
+                <Button href={SERVICES_CTA.href} size="lg" className="w-full sm:w-auto">
+                  {SERVICES_CTA.label}
+                </Button>
+              </CTAWithTrust>
+              <CTAWithTrust
+                trust={TRUST_COPY.contact}
+                trustAlign="center"
+                className="sm:text-left lg:[&_p]:text-left [&_p]:text-center"
+              >
+                <Button href={CONSULT_CTA.href} variant="outline" size="lg" className="w-full sm:w-auto">
+                  {CONSULT_CTA.label}
                 </Button>
               </CTAWithTrust>
             </div>
@@ -102,9 +104,9 @@ export function HeroSection() {
               sizes="(max-width: 1024px) 100vw, 560px"
             />
             <div className="absolute -bottom-4 -left-2 hidden max-w-[12rem] rounded-xl border border-slate-200/90 bg-white p-3 shadow-lg shadow-slate-900/10 sm:block lg:-left-6">
-              <p className="text-xs font-semibold text-navy-900">Verified &amp; ready</p>
+              <p className="text-xs font-semibold text-navy-900">Screening-ready</p>
               <p className="mt-1 text-xs leading-snug text-slate-500">
-                Pass screening. Keep your offer. Start the job.
+                Align records. Brief references. Keep your offer moving.
               </p>
             </div>
           </div>

@@ -8,6 +8,11 @@ const boundaries = [
       "Our resources are not designed for federal background investigations, security clearances, or government-contractor screening.",
   },
   {
+    title: "Invented employment or references",
+    description:
+      "We will not create fake employers, fabricate titles or dates, supply substitute references, or help misrepresent a work history.",
+  },
+  {
     title: "Legal or financial fraud",
     description:
       "We will not assist with evading law enforcement, defrauding employers, or verifying information for loans or other financial products.",
@@ -29,7 +34,7 @@ export function BoundariesSection() {
         align="center"
         className="mx-auto"
       />
-      <div className="mx-auto mt-12 grid max-w-4xl gap-4 md:grid-cols-3">
+      <div className="mx-auto mt-12 grid max-w-5xl gap-4 md:grid-cols-2">
         {boundaries.map((item) => (
           <div
             key={item.title}

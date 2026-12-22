@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { NAV_LINKS, PRIMARY_CTA, SITE_NAME } from "@/lib/constants";
+import { NAV_LINKS, PRIMARY_CTA, SERVICES_CTA, SITE_NAME } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -36,12 +36,16 @@ export function Header() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <Button href={PRIMARY_CTA.href} size="sm" className="hidden min-[480px]:inline-flex">
-            {PRIMARY_CTA.label}
-          </Button>
-          <Button href={PRIMARY_CTA.href} size="sm" className="min-[480px]:hidden">
-            Checklist
-          </Button>
+          <span className="hidden min-[480px]:inline-flex">
+            <Button href={SERVICES_CTA.href} size="sm">
+              {SERVICES_CTA.label}
+            </Button>
+          </span>
+          <span className="inline-flex min-[480px]:hidden">
+            <Button href={SERVICES_CTA.href} size="sm">
+              Services
+            </Button>
+          </span>
 
           <details className="relative lg:hidden">
             <summary
@@ -68,8 +72,11 @@ export function Header() {
                   {link.label}
                 </Link>
               ))}
-              <div className="border-t border-slate-100 p-3">
-                <Button href={PRIMARY_CTA.href} className="w-full" size="sm">
+              <div className="space-y-2 border-t border-slate-100 p-3">
+                <Button href={SERVICES_CTA.href} className="w-full" size="sm">
+                  {SERVICES_CTA.label}
+                </Button>
+                <Button href={PRIMARY_CTA.href} variant="outline" className="w-full" size="sm">
                   {PRIMARY_CTA.label}
                 </Button>
               </div>

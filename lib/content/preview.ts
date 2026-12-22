@@ -8,6 +8,11 @@ export type PreviewItem = {
   description: string;
   meta?: string;
   badge?: string;
+  date?: string;
+  image?: {
+    src: string;
+    alt: string;
+  };
 };
 
 export function blogPostToPreviewItem(post: BlogPost): PreviewItem {
@@ -16,7 +21,9 @@ export function blogPostToPreviewItem(post: BlogPost): PreviewItem {
     title: post.title,
     description: post.description,
     meta: post.readingTime,
-    badge: post.featured ? "Featured" : post.tags[0] ?? post.category,
+    badge: post.tags[0] ?? post.category,
+    date: post.lastUpdated ?? post.date,
+    image: post.image,
   };
 }
 

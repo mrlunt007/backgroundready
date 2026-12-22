@@ -6,9 +6,13 @@ import { cn } from "@/lib/utils";
 
 type TableOfContentsProps = {
   headings: ContentHeading[];
+  compact?: boolean;
 };
 
-export function TableOfContents({ headings }: TableOfContentsProps) {
+export function TableOfContents({
+  headings,
+  compact = false,
+}: TableOfContentsProps) {
   const [activeId, setActiveId] = useState(headings[0]?.id ?? "");
 
   useEffect(() => {
@@ -45,31 +49,50 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
 
   if (headings.length === 0) return null;
 
+  const list = (
+    <ul
+      className={cn(
+        "mt-4 space-y-2 border-l border-slate-200",
+        !compact && "max-h-[70vh] overflow-y-auto pr-2",
+      )}
+    >
+      {headings.map((heading) => (
+        <li key={heading.id}>
+          <a
+            href={`#${heading.id}`}
+            className={cn(
+              "block border-l-2 py-1 pl-3 text-sm leading-snug transition-colors",
+              activeId === heading.id
+                ? "border-[var(--brand-primary)] font-medium text-[var(--brand-primary-dark)]"
+                : "border-transparent text-slate-600 hover:text-navy-900",
+            )}
+          >
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+
+  if (compact) {
+    return (
+      <details className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 lg:hidden">
+        <summary className="cursor-pointer list-none text-sm font-semibold text-navy-900 [&::-webkit-details-marker]:hidden">
+          On this page
+        </summary>
+        <nav aria-label="Table of contents" className="pb-2">
+          {list}
+        </nav>
+      </details>
+    );
+  }
+
   return (
     <nav aria-label="Table of contents">
       <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
         On this page
       </p>
-      <ul className="mt-4 space-y-2 border-l border-slate-200">
-        {headings.map((heading) => (
-          <li
-            key={heading.id}
-            className={cn(heading.level === 3 && "pl-4")}
-          >
-            <a
-              href={`#${heading.id}`}
-              className={cn(
-                "block border-l-2 py-1 pl-3 text-sm leading-snug transition-colors",
-                activeId === heading.id
-                  ? "border-[var(--brand-primary)] font-medium text-[var(--brand-primary-dark)]"
-                  : "border-transparent text-slate-600 hover:text-navy-900",
-              )}
-            >
-              {heading.text}
-            </a>
-          </li>
-        ))}
-      </ul>
+      {list}
     </nav>
   );
 }

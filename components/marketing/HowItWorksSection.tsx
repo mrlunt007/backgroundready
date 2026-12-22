@@ -4,21 +4,21 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const steps = [
   {
     step: "01",
-    title: "Download the checklist",
+    title: "Choose the right help",
     description:
-      "Start with our free prep list—no account required. Work through it at your own pace.",
+      "Start with a service, a self-serve product, or the free checklist. You can see prices and deliverables before you reach out.",
   },
   {
     step: "02",
-    title: "Organize your history",
+    title: "Share your real timeline",
     description:
-      "Build one clear timeline of employers, dates, gaps, and references that matches every form.",
+      "Tell us about your roles, dates, gaps, and concerns. We work from accurate history—not a rewritten version of your career.",
   },
   {
     step: "03",
-    title: "Walk in confident",
+    title: "Get a clear next step",
     description:
-      "Apply, interview, and complete screening with aligned records and calm, honest answers.",
+      "Leave with organized records, privacy steps, or interview language that matches what verifiers and employers will see.",
   },
 ];
 
@@ -30,8 +30,8 @@ export function HowItWorksSection() {
     >
       <SectionHeading
         eyebrow="How it works"
-        title="Three steps to screening-ready"
-        description="A simple path from anxious to prepared—no overwhelm, no legal jargon."
+        title="A straightforward path from question to prepared"
+        description="You should be able to understand the process, the price, and the outcome without scheduling a call just to learn the basics."
         align="center"
         className="mx-auto"
       />
