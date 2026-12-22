@@ -27,7 +27,7 @@ export function RelatedArticles({ posts }: RelatedArticlesProps) {
             tag={post.tags[0] ?? post.category}
             featured={post.featured}
             href={`/blog/${post.slug}`}
-            date={post.lastUpdated ?? post.date}
+            date={post.date}
             image={post.image}
           />
         ))}

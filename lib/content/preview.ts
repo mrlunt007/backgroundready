@@ -22,7 +22,7 @@ export function blogPostToPreviewItem(post: BlogPost): PreviewItem {
     description: post.description,
     meta: post.readingTime,
     badge: post.tags[0] ?? post.category,
-    date: post.lastUpdated ?? post.date,
+    date: post.date,
     image: post.image,
   };
 }

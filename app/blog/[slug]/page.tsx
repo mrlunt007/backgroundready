@@ -119,7 +119,9 @@ export default async function BlogPostPage({ params }: PageProps) {
               {post.author ? (
                 <span>
                   By{" "}
-                  <span className="font-medium text-slate-700">{post.author.name}</span>
+                  <Link href="/about" className="font-medium text-slate-700 hover:text-[var(--brand-primary-dark)]">
+                    {post.author.name}
+                  </Link>
                   {post.author.title ? `, ${post.author.title}` : ""}
                 </span>
               ) : null}

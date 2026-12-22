@@ -93,7 +93,7 @@ export default async function BlogTopicPage({ params }: PageProps) {
                 tag={post.tags[0]}
                 featured={post.featured}
                 href={`/blog/${post.slug}`}
-                date={post.lastUpdated ?? post.date}
+                date={post.date}
                 image={post.image}
               />
             ))}

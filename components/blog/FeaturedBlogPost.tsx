@@ -53,8 +53,8 @@ export function FeaturedBlogPost({ post }: FeaturedBlogPostProps) {
             {post.description}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
-            <time dateTime={post.lastUpdated ?? post.date}>
-              Updated {formatBlogDate(post.lastUpdated ?? post.date)}
+            <time dateTime={post.date}>
+              Published {formatBlogDate(post.date)}
             </time>
             <Link
               href={`/blog/${post.slug}`}
